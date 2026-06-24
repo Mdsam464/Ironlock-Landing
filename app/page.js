@@ -20,6 +20,7 @@ import {
   Mail,
   Phone,
   Twitter,
+  Clapperboard,
 } from 'lucide-react'
 
 const NAV_LINKS = [
@@ -188,7 +189,7 @@ function Solutions() {
               [ 01 · Solutions ]
             </div>
             <h2 className="font-mono text-4xl md:text-5xl font-bold tracking-tight max-w-2xl">
-              Two flagship platforms.
+              Three pillars.
               <br />
               <span className="text-[#F0F6FC]/40">Built for what matters.</span>
             </h2>
@@ -198,7 +199,7 @@ function Solutions() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           <SolutionCard
             tag="// suite"
             title="AI Wrappers"
@@ -220,6 +221,18 @@ function Solutions() {
               { name: 'Image & Video Forensics', tag: 'multi-model' },
               { name: 'Voice Authentication', tag: 'real-time' },
               { name: 'Chain-of-Custody Reports', tag: 'audit' },
+            ]}
+          />
+          <SolutionCard
+            tag="// studio"
+            title="Touchstone Studios"
+            subtitle="PREMIER EDITING AGENCY"
+            icon={Clapperboard}
+            description="Our in-house creative arm. Premier post-production and editing services for brands, founders, and films — engineered with the same precision as our software."
+            items={[
+              { name: 'Cinematic Video Editing', tag: 'long & short form' },
+              { name: 'Motion Graphics & VFX', tag: 'broadcast-grade' },
+              { name: 'Brand & Founder Content', tag: 'managed' },
             ]}
           />
         </div>
