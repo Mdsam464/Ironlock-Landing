@@ -21,10 +21,15 @@ import {
   Phone,
   Twitter,
   Clapperboard,
+  Play,
+  Film,
+  Palette,
+  Wand2,
 } from 'lucide-react'
 
 const NAV_LINKS = [
   { label: 'Solutions', href: '#solutions' },
+  { label: 'Studios', href: '#studios' },
   { label: 'Security', href: '#security' },
   { label: 'Contact', href: '#contact' },
 ]
@@ -235,6 +240,152 @@ function Solutions() {
               { name: 'Brand & Founder Content', tag: 'managed' },
             ]}
           />
+        </div>
+      </div>
+    </section>
+  )
+}
+
+const STUDIO_REEL = [
+  {
+    img: 'https://images.unsplash.com/photo-1614963326505-843868e1d83a',
+    title: 'Brand Films',
+    tag: 'CINEMATIC',
+  },
+  {
+    img: 'https://images.pexels.com/photos/11553189/pexels-photo-11553189.jpeg',
+    title: 'Founder Content',
+    tag: 'LONG-FORM',
+  },
+  {
+    img: 'https://images.unsplash.com/photo-1608699565424-597c238383c2',
+    title: 'Color & Grade',
+    tag: 'POST',
+  },
+  {
+    img: 'https://images.pexels.com/photos/8100065/pexels-photo-8100065.jpeg',
+    title: 'Motion & VFX',
+    tag: 'BROADCAST',
+  },
+]
+
+const STUDIO_SERVICES = [
+  {
+    icon: Film,
+    title: 'Cinematic Editing',
+    body: 'Long-form documentaries, brand films, podcast cutdowns, and ad spots — paced, scored, and finished to broadcast standards.',
+  },
+  {
+    icon: Wand2,
+    title: 'Motion Graphics & VFX',
+    body: '2D/3D motion design, kinetic typography, lower-thirds systems, compositing, and visual effects for narrative and brand work.',
+  },
+  {
+    icon: Palette,
+    title: 'Color & Finishing',
+    body: 'DaVinci-grade color science, sound design, deliverables in every aspect ratio and platform spec your team needs.',
+  },
+  {
+    icon: Clapperboard,
+    title: 'Managed Productions',
+    body: 'End-to-end studio retainers for founders and brands — from scripting and shoot direction to publish-ready masters.',
+  },
+]
+
+function Studios() {
+  return (
+    <section id="studios" className="relative py-28 border-t border-white/5 overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-b from-[#0D1117] via-[#0a0d12] to-[#0D1117] pointer-events-none" />
+      <div className="absolute top-1/2 -translate-y-1/2 left-0 w-[400px] h-[400px] bg-[#1FA9FF]/5 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-1/3 right-0 w-[500px] h-[500px] bg-emerald/5 rounded-full blur-[140px] pointer-events-none" />
+
+      <div className="relative container mx-auto max-w-6xl px-5">
+        <div className="grid lg:grid-cols-12 gap-12 mb-16 items-end">
+          <div className="lg:col-span-7">
+            <div className="inline-flex items-center gap-2 mb-5 px-3 py-1.5 border border-[#1FA9FF]/30 rounded-full bg-[#1FA9FF]/5">
+              <Clapperboard className="w-3.5 h-3.5 text-[#1FA9FF]" strokeWidth={2} />
+              <span className="font-mono text-[11px] tracking-widest uppercase text-[#1FA9FF]">
+                Touchstone Studios · Premier Editing Agency
+              </span>
+            </div>
+            <h2 className="font-mono text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.05]">
+              Frames that earn
+              <br />
+              <span className="text-[#1FA9FF]">attention.</span>
+            </h2>
+          </div>
+          <div className="lg:col-span-5">
+            <p className="text-[#F0F6FC]/65 text-[15px] leading-relaxed">
+              Our in-house creative arm. We craft cinematic, broadcast-grade video for founders, brands, and films — engineered with the same precision that defines our software.
+            </p>
+            <a
+              href="mailto:touchstonelabs1@gmail.com?subject=Touchstone%20Studios%20%E2%80%94%20Project%20Inquiry"
+              className="mt-5 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#1FA9FF] hover:text-emerald transition"
+            >
+              Start a Project <ArrowRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-16">
+          {STUDIO_REEL.map((r, i) => (
+            <div
+              key={r.title}
+              className="group relative aspect-[4/5] overflow-hidden rounded-lg border border-white/10 bg-[#161B22] cursor-pointer"
+            >
+              <img
+                src={r.img}
+                alt={r.title}
+                className="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 opacity-80 group-hover:opacity-100 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0D1117] via-[#0D1117]/40 to-transparent" />
+              <div className="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/60 backdrop-blur border border-white/20 flex items-center justify-center group-hover:bg-[#1FA9FF] group-hover:border-[#1FA9FF] transition-all">
+                <Play className="w-3.5 h-3.5 text-white fill-white ml-0.5" />
+              </div>
+              <div className="absolute top-3 left-3 font-mono text-[10px] tracking-[0.25em] text-white/60">
+                / 0{i + 1}
+              </div>
+              <div className="absolute bottom-0 left-0 right-0 p-4">
+                <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#1FA9FF] mb-1">
+                  {r.tag}
+                </div>
+                <div className="font-mono text-sm font-semibold text-white">{r.title}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+          {STUDIO_SERVICES.map((s) => (
+            <div
+              key={s.title}
+              className="group p-6 border border-white/10 rounded-xl bg-[#161B22]/60 hover:border-[#1FA9FF]/40 hover:bg-[#1FA9FF]/[0.03] transition-all"
+            >
+              <div className="w-10 h-10 rounded-md border border-[#1FA9FF]/30 bg-[#1FA9FF]/5 flex items-center justify-center mb-4">
+                <s.icon className="w-4 h-4 text-[#1FA9FF]" strokeWidth={1.75} />
+              </div>
+              <h3 className="font-mono text-sm font-semibold mb-2 tracking-tight">{s.title}</h3>
+              <p className="text-[#F0F6FC]/55 text-[13px] leading-relaxed">{s.body}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 p-8 border border-white/10 rounded-xl bg-[#161B22]/50 backdrop-blur">
+          {[
+            { k: '300+', v: 'projects delivered' },
+            { k: '48h', v: 'turnaround on edits' },
+            { k: '4K · 8K', v: 'finishing pipeline' },
+            { k: '12+', v: 'industries served' },
+          ].map((s) => (
+            <div key={s.v} className="text-center md:text-left">
+              <div className="font-mono text-2xl md:text-3xl font-bold text-[#1FA9FF] tracking-tight">
+                {s.k}
+              </div>
+              <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#F0F6FC]/45 mt-1">
+                {s.v}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -622,6 +773,7 @@ function App() {
       <Header />
       <Hero />
       <Solutions />
+      <Studios />
       <Philosophy />
       <Contact />
       <Footer />
