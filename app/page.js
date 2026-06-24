@@ -18,6 +18,8 @@ import {
   ChevronRight,
   Sparkles,
   Mail,
+  Phone,
+  Twitter,
 } from 'lucide-react'
 
 const NAV_LINKS = [
@@ -471,6 +473,22 @@ function Contact() {
                     <Mail className="w-3.5 h-3.5 shrink-0" />
                     touchstonelabs1@gmail.com
                   </a>
+                  <a
+                    href="tel:+919870890131"
+                    className="mt-1.5 flex items-center gap-2 font-mono text-sm text-[#F0F6FC]/80 hover:text-emerald transition"
+                  >
+                    <Phone className="w-3.5 h-3.5 shrink-0" />
+                    +91 98708 90131
+                  </a>
+                  <a
+                    href="https://x.com/MdSam464"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1.5 flex items-center gap-2 font-mono text-sm text-[#F0F6FC]/80 hover:text-emerald transition"
+                  >
+                    <Twitter className="w-3.5 h-3.5 shrink-0" />
+                    @MdSam464
+                  </a>
                 </div>
               </div>
             </div>
@@ -504,16 +522,81 @@ function Contact() {
 
 function Footer() {
   return (
-    <footer className="relative border-t border-white/5 py-10">
-      <div className="container mx-auto max-w-6xl px-5 flex flex-col md:flex-row items-center justify-between gap-4">
-        <div className="flex items-center gap-2">
-          <img src="/touchstone-icon.png" alt="Touchstone Labs" className="h-5 w-auto opacity-80" />
-          <span className="font-mono text-xs text-[#F0F6FC]/60">
-            © {new Date().getFullYear()} Touchstone Labs — All systems operational
-          </span>
+    <footer className="relative border-t border-white/5 pt-14 pb-8">
+      <div className="container mx-auto max-w-6xl px-5">
+        <div className="grid md:grid-cols-3 gap-10 pb-10 border-b border-white/5">
+          <div>
+            <div className="flex items-center gap-2 mb-4">
+              <img src="/touchstone-icon.png" alt="Touchstone Labs" className="h-6 w-auto" />
+              <span className="font-mono text-sm font-semibold">
+                Touchstone<span className="text-[#1FA9FF]"> Labs</span>
+              </span>
+            </div>
+            <p className="text-[#F0F6FC]/55 text-sm leading-relaxed max-w-xs">
+              Enterprise-grade AI wrapper mobile apps. Deterministic. Air-gapped. Audit-ready.
+            </p>
+          </div>
+
+          <div>
+            <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-emerald mb-4">
+              // navigate
+            </div>
+            <ul className="space-y-2.5">
+              {NAV_LINKS.map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} className="font-mono text-sm text-[#F0F6FC]/70 hover:text-emerald transition">
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-emerald mb-4">
+              // direct_line
+            </div>
+            <ul className="space-y-2.5">
+              <li>
+                <a
+                  href="mailto:touchstonelabs1@gmail.com"
+                  className="inline-flex items-center gap-2 font-mono text-sm text-[#F0F6FC]/80 hover:text-emerald transition break-all"
+                >
+                  <Mail className="w-3.5 h-3.5 shrink-0" />
+                  touchstonelabs1@gmail.com
+                </a>
+              </li>
+              <li>
+                <a
+                  href="tel:+919870890131"
+                  className="inline-flex items-center gap-2 font-mono text-sm text-[#F0F6FC]/80 hover:text-emerald transition"
+                >
+                  <Phone className="w-3.5 h-3.5 shrink-0" />
+                  +91 98708 90131
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://x.com/MdSam464"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 font-mono text-sm text-[#F0F6FC]/80 hover:text-emerald transition"
+                >
+                  <Twitter className="w-3.5 h-3.5 shrink-0" />
+                  @MdSam464
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
-        <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.25em] text-[#F0F6FC]/40">
-          <span className="w-1.5 h-1.5 bg-emerald rounded-full pulse-dot" /> Status · Nominal
+
+        <div className="pt-6 flex flex-col md:flex-row items-center justify-between gap-3">
+          <span className="font-mono text-xs text-[#F0F6FC]/50">
+            © {new Date().getFullYear()} Touchstone Labs — All rights reserved
+          </span>
+          <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.25em] text-[#F0F6FC]/40">
+            <span className="w-1.5 h-1.5 bg-emerald rounded-full pulse-dot" /> All Systems · Nominal
+          </div>
         </div>
       </div>
     </footer>
