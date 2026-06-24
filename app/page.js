@@ -17,6 +17,7 @@ import {
   Terminal,
   ChevronRight,
   Sparkles,
+  Mail,
 } from 'lucide-react'
 
 const NAV_LINKS = [
@@ -38,14 +39,14 @@ function Header() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-[#0D1117]/70 border-b border-white/5">
       <div className="container mx-auto max-w-6xl px-5 h-16 flex items-center justify-between">
-        <a href="#top" className="flex items-center gap-2 group">
-          <div className="relative w-7 h-7 flex items-center justify-center">
-            <div className="absolute inset-0 bg-emerald rounded-sm rotate-45 opacity-90 group-hover:opacity-100 transition" />
-            <div className="absolute inset-[6px] bg-[#0D1117] rounded-[1px] rotate-45" />
-            <div className="absolute w-1.5 h-1.5 bg-emerald rounded-full pulse-dot" />
-          </div>
-          <span className="font-mono text-sm font-semibold tracking-tight">
-            Touchstone<span className="text-emerald">Labs</span>
+        <a href="#top" className="flex items-center gap-2.5 group">
+          <img
+            src="/touchstone-icon.png"
+            alt="Touchstone Labs"
+            className="h-7 w-auto group-hover:scale-105 transition-transform"
+          />
+          <span className="font-mono text-sm font-semibold tracking-tight hidden sm:inline">
+            Touchstone<span className="text-[#1FA9FF]"> Labs</span>
           </span>
         </a>
         <nav className="hidden md:flex items-center gap-1">
@@ -450,6 +451,30 @@ function Contact() {
               Tell us about your environment and your constraints. We&apos;ll respond with a technical brief tailored to your stack — not a sales pitch.
             </p>
 
+            <div className="mb-8 p-5 border border-white/10 rounded-xl bg-[#161B22]/60">
+              <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-emerald mb-3">
+                // direct_line
+              </div>
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 rounded-full border border-emerald/30 bg-emerald/5 flex items-center justify-center font-mono text-sm font-bold text-emerald shrink-0">
+                  MS
+                </div>
+                <div className="min-w-0">
+                  <div className="font-mono text-base font-semibold text-[#F0F6FC]">Mohd Salman</div>
+                  <div className="font-mono text-[11px] uppercase tracking-widest text-[#F0F6FC]/50 mt-0.5">
+                    Founder · Touchstone Labs
+                  </div>
+                  <a
+                    href="mailto:touchstonelabs1@gmail.com"
+                    className="mt-2 inline-flex items-center gap-2 font-mono text-sm text-emerald hover:underline break-all"
+                  >
+                    <Mail className="w-3.5 h-3.5 shrink-0" />
+                    touchstonelabs1@gmail.com
+                  </a>
+                </div>
+              </div>
+            </div>
+
             <div className="space-y-4">
               {[
                 { icon: Shield, label: 'NDA available on request' },
@@ -482,10 +507,7 @@ function Footer() {
     <footer className="relative border-t border-white/5 py-10">
       <div className="container mx-auto max-w-6xl px-5 flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-2">
-          <div className="relative w-5 h-5 flex items-center justify-center">
-            <div className="absolute inset-0 bg-emerald rounded-sm rotate-45 opacity-90" />
-            <div className="absolute inset-[4px] bg-[#0D1117] rotate-45" />
-          </div>
+          <img src="/touchstone-icon.png" alt="Touchstone Labs" className="h-5 w-auto opacity-80" />
           <span className="font-mono text-xs text-[#F0F6FC]/60">
             © {new Date().getFullYear()} Touchstone Labs — All systems operational
           </span>
