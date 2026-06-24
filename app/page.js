@@ -47,15 +47,12 @@ function Header() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-[#0D1117]/70 border-b border-white/5">
       <div className="container mx-auto max-w-6xl px-5 h-16 flex items-center justify-between">
-        <a href="#top" className="flex items-center gap-2.5 group">
+        <a href="#top" className="flex items-center group">
           <img
-            src="/touchstone-icon.png"
+            src="/touchstone-logo.png"
             alt="Touchstone Labs"
-            className="h-7 w-auto group-hover:scale-105 transition-transform"
+            className="h-10 w-auto group-hover:scale-105 transition-transform"
           />
-          <span className="font-mono text-sm font-semibold tracking-tight hidden sm:inline">
-            Touchstone<span className="text-[#1FA9FF]"> Labs</span>
-          </span>
         </a>
         <nav className="hidden md:flex items-center gap-1">
           {NAV_LINKS.map((l) => (
@@ -690,12 +687,9 @@ function Footer() {
       <div className="container mx-auto max-w-6xl px-5">
         <div className="grid md:grid-cols-3 gap-10 pb-10 border-b border-white/5">
           <div>
-            <div className="flex items-center gap-2 mb-4">
-              <img src="/touchstone-icon.png" alt="Touchstone Labs" className="h-6 w-auto" />
-              <span className="font-mono text-sm font-semibold">
-                Touchstone<span className="text-[#1FA9FF]"> Labs</span>
-              </span>
-            </div>
+            <a href="#top" className="inline-block mb-4">
+              <img src="/touchstone-logo.png" alt="Touchstone Labs" className="h-10 w-auto" />
+            </a>
             <p className="text-[#F0F6FC]/55 text-sm leading-relaxed max-w-xs">
               Enterprise-grade AI wrapper mobile apps. Deterministic. Air-gapped. Audit-ready.
             </p>
