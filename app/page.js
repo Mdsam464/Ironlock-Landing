@@ -157,20 +157,40 @@ function SolutionCard({ tag, title, subtitle, description, items, icon: Icon, fe
 
       {items && (
         <div className="mt-7 space-y-2">
-          {items.map((it) => (
-            <div
-              key={it.name}
-              className="flex items-center justify-between p-3.5 border border-white/10 rounded-lg bg-black/30 hover:border-emerald/30 transition"
-            >
-              <div className="flex items-center gap-3">
-                <div className="w-1.5 h-1.5 bg-emerald rounded-full" />
-                <span className="font-mono text-sm font-medium">{it.name}</span>
+          {items.map((it) => {
+            const inner = (
+              <>
+                <div className="flex items-center gap-3">
+                  <div className="w-1.5 h-1.5 bg-emerald rounded-full" />
+                  <span className="font-mono text-sm font-medium">{it.name}</span>
+                  {it.href && (
+                    <span className="font-mono text-[9px] uppercase tracking-widest text-emerald border border-emerald/30 rounded-sm px-1.5 py-0.5 ml-1">
+                      view
+                    </span>
+                  )}
+                </div>
+                <span className="font-mono text-[10px] uppercase tracking-widest text-[#F0F6FC]/40">
+                  {it.tag}
+                </span>
+              </>
+            )
+            return it.href ? (
+              <a
+                key={it.name}
+                href={it.href}
+                className="flex items-center justify-between p-3.5 border border-white/10 rounded-lg bg-black/30 hover:border-emerald/50 hover:bg-emerald/[0.04] transition cursor-pointer"
+              >
+                {inner}
+              </a>
+            ) : (
+              <div
+                key={it.name}
+                className="flex items-center justify-between p-3.5 border border-white/10 rounded-lg bg-black/30 hover:border-emerald/30 transition"
+              >
+                {inner}
               </div>
-              <span className="font-mono text-[10px] uppercase tracking-widest text-[#F0F6FC]/40">
-                {it.tag}
-              </span>
-            </div>
-          ))}
+            )
+          })}
         </div>
       )}
 
@@ -209,7 +229,7 @@ function Solutions() {
             icon={Lock}
             description="A hardened mobile layer on top of the world's most capable LLMs. Policy-aware routing, redaction, and verification — without sacrificing speed."
             items={[
-              { name: 'IronLock', tag: 'secure inference' },
+              { name: 'IronLock', tag: 'secure inference', href: '/ironlock' },
               { name: 'Bridge', tag: 'workflow orchestration' },
             ]}
           />
