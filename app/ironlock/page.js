@@ -67,10 +67,14 @@ function Header() {
           <Link href="/" className="hidden md:inline-flex items-center gap-1.5 font-mono text-xs text-[#F0F6FC]/55 hover:text-emerald transition px-3">
             <ArrowLeft className="w-3.5 h-3.5" /> Touchstone
           </Link>
-          <a href="#download">
-            <Button className="bg-emerald hover:bg-emerald/90 text-[#0D1117] font-mono text-xs h-9 px-4">
-              Download Free <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
-            </Button>
+          <a
+            href="https://play.google.com/store/apps/details?id=com.ironlock.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 h-9 px-3 rounded-md border border-white/15 bg-black hover:border-emerald/60 transition"
+          >
+            <GooglePlayIcon className="w-4 h-4" />
+            <span className="font-sans text-xs font-semibold text-white">Google Play</span>
           </a>
         </div>
       </div>
@@ -104,24 +108,17 @@ function Hero() {
         </p>
 
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <GooglePlayButton />
           <a href="#download">
-            <Button className="bg-emerald hover:bg-emerald/90 text-[#0D1117] font-mono text-sm h-12 px-7 emerald-glow-sm">
+            <Button className="bg-emerald hover:bg-emerald/90 text-[#0D1117] font-mono text-sm h-14 px-7 emerald-glow-sm">
               <HardDrive className="w-4 h-4 mr-2" />
-              Download IronLock
+              Download for Desktop
               <ArrowRight className="w-4 h-4 ml-2" />
-            </Button>
-          </a>
-          <a href="#features">
-            <Button
-              variant="outline"
-              className="border-[#F0F6FC]/20 bg-transparent hover:bg-white/5 hover:border-emerald/50 hover:text-emerald text-[#F0F6FC] font-mono text-sm h-12 px-7"
-            >
-              See the Lockdown
             </Button>
           </a>
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[#F0F6FC]/55">
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-x-7 gap-y-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[#F0F6FC]/55">
           <span className="flex items-center gap-2">
             <Check className="w-3.5 h-3.5 text-emerald" /> No credit card required
           </span>
@@ -136,6 +133,42 @@ function Hero() {
         </div>
       </div>
     </section>
+  )
+}
+
+function GooglePlayIcon({ className = 'w-7 h-7' }) {
+  return (
+    <svg viewBox="0 0 512 512" className={className} aria-hidden="true">
+      <path fill="#00D4FF" d="M325.3 234.3L104.8 13.2 47.1 64.9z" />
+      <path fill="#FFE000" d="M468.9 256l-87.7-51.2-58 51.2 58 51.2z" />
+      <path fill="#FF3A44" d="M325.3 277.7l-220.5 221.1 220.5-128.9z" />
+      <path fill="#00F076" d="M47.1 64.9l278.2 169.4-220.5-221.1z" />
+      <path fill="#00C760" d="M47.1 64.9v382.2l278.2-191.1z" />
+      <path fill="#FFBD00" d="M381.2 204.8L323.2 256l58 51.2 87.7-51.2z" />
+    </svg>
+  )
+}
+
+function GooglePlayButton({ block = false }) {
+  return (
+    <a
+      href="https://play.google.com/store/apps/details?id=com.ironlock.app"
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`group relative inline-flex items-center gap-3 h-14 px-5 rounded-lg border border-white/15 bg-black hover:border-emerald/60 hover:bg-[#0a0d12] transition-all emerald-glow-sm ${
+        block ? 'w-full justify-center' : ''
+      }`}
+    >
+      <GooglePlayIcon className="w-7 h-7" />
+      <div className="flex flex-col items-start leading-none">
+        <span className="font-sans text-[10px] uppercase tracking-widest text-white/70">
+          Get it on
+        </span>
+        <span className="font-sans text-xl font-semibold text-white -mt-0.5">
+          Google Play
+        </span>
+      </div>
+    </a>
   )
 }
 
@@ -335,7 +368,17 @@ function Features() {
         </div>
 
         {/* Platform strip */}
-        <div className="mt-14 flex flex-wrap items-center justify-center gap-x-12 gap-y-6 p-8 border border-white/10 rounded-xl bg-[#161B22]/50">
+        <div className="mt-14 grid grid-cols-2 md:grid-cols-4 items-center justify-items-center gap-y-6 p-8 border border-white/10 rounded-xl bg-[#161B22]/50">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-md bg-emerald/5 border border-emerald/20 flex items-center justify-center">
+              <GooglePlayIcon className="w-5 h-5" />
+            </div>
+            <div>
+              <div className="font-mono text-sm font-semibold">Android</div>
+              <div className="font-mono text-[10px] uppercase tracking-widest text-emerald">live · play store</div>
+            </div>
+          </div>
+
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-md bg-emerald/5 border border-emerald/20 flex items-center justify-center">
               <Monitor className="w-5 h-5 text-emerald" strokeWidth={1.75} />
@@ -489,8 +532,21 @@ function Download() {
           <span className="text-emerald">Unlock yourself.</span>
         </h2>
         <p className="mt-5 text-[#F0F6FC]/65 text-lg max-w-xl mx-auto">
-          Free. No credit card. Drop your email and we&apos;ll send the installer.
+          Free. No credit card. Mobile is live now — desktop installer drops to your inbox.
         </p>
+
+        {/* Google Play primary CTA */}
+        <div className="mt-9 flex justify-center">
+          <GooglePlayButton />
+        </div>
+
+        <div className="mt-7 flex items-center justify-center gap-3">
+          <div className="h-px w-12 bg-white/10" />
+          <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#F0F6FC]/40">
+            or get desktop
+          </span>
+          <div className="h-px w-12 bg-white/10" />
+        </div>
 
         {done ? (
           <div className="mt-10 p-8 border border-emerald/40 rounded-xl bg-emerald/[0.04] emerald-glow-sm">
@@ -529,7 +585,7 @@ function Download() {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[#F0F6FC]/50">
           <span className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-emerald" /> Free forever</span>
           <span className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-emerald" /> No tracking</span>
-          <span className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-emerald" /> Windows · macOS</span>
+          <span className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-emerald" /> Android · Windows · macOS</span>
         </div>
       </div>
     </section>
