@@ -9,33 +9,34 @@ import {
   Lock,
   Shield,
   ShieldCheck,
-  Cpu,
-  FileCheck2,
   ArrowRight,
   ArrowLeft,
-  ChevronRight,
   Sparkles,
-  Eye,
+  Brain,
+  Skull,
+  Ban,
+  Monitor,
+  Wifi,
   EyeOff,
-  KeyRound,
-  GitBranch,
-  Layers,
+  Server,
+  HardDrive,
+  Apple,
+  Cpu,
   Zap,
-  Smartphone,
-  Building2,
-  Scale,
-  Network,
-  Check,
   Mail,
   Phone,
   Twitter,
+  Check,
+  X,
+  Terminal,
+  Flame,
 } from 'lucide-react'
 
 const NAV_LINKS = [
+  { label: 'Why IronLock', href: '#pain' },
   { label: 'Features', href: '#features' },
-  { label: 'How it Works', href: '#how' },
-  { label: 'Security', href: '#security' },
-  { label: 'Pricing', href: '#pricing' },
+  { label: 'Privacy', href: '#privacy' },
+  { label: 'Download', href: '#download' },
 ]
 
 function Header() {
@@ -64,11 +65,11 @@ function Header() {
 
         <div className="flex items-center gap-2">
           <Link href="/" className="hidden md:inline-flex items-center gap-1.5 font-mono text-xs text-[#F0F6FC]/55 hover:text-emerald transition px-3">
-            <ArrowLeft className="w-3.5 h-3.5" /> All Solutions
+            <ArrowLeft className="w-3.5 h-3.5" /> Touchstone
           </Link>
-          <a href="#waitlist">
+          <a href="#download">
             <Button className="bg-emerald hover:bg-emerald/90 text-[#0D1117] font-mono text-xs h-9 px-4">
-              Join Waitlist <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
+              Download Free <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
             </Button>
           </a>
         </div>
@@ -79,147 +80,110 @@ function Header() {
 
 function Hero() {
   return (
-    <section className="relative pt-36 pb-24 overflow-hidden">
+    <section className="relative pt-36 pb-20 overflow-hidden">
       <div className="absolute inset-0 grid-bg radial-fade pointer-events-none" />
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[700px] h-[700px] bg-emerald/10 rounded-full blur-[140px] pointer-events-none" />
 
-      <div className="relative container mx-auto max-w-6xl px-5">
-        <div className="grid lg:grid-cols-2 gap-14 items-center">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 mb-6 border border-emerald/30 rounded-full bg-emerald/5">
-              <Lock className="w-3.5 h-3.5 text-emerald" />
-              <span className="font-mono text-[11px] tracking-widest uppercase text-emerald">
-                IronLock · Touchstone Labs
-              </span>
-            </div>
+      <div className="relative container mx-auto max-w-5xl px-5 text-center">
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 mb-7 border border-emerald/30 rounded-full bg-emerald/5">
+          <Lock className="w-3.5 h-3.5 text-emerald" />
+          <span className="font-mono text-[11px] tracking-widest uppercase text-emerald">
+            IronLock · by Touchstone Labs
+          </span>
+        </div>
 
-            <h1 className="font-mono text-5xl md:text-6xl lg:text-[68px] font-bold tracking-tight leading-[0.98]">
-              The <span className="text-emerald">vault</span> for
-              <br />
-              enterprise AI.
-            </h1>
+        <h1 className="font-mono text-5xl md:text-7xl lg:text-[88px] font-bold tracking-tighter leading-[0.95] max-w-5xl mx-auto">
+          The <span className="text-emerald">Nuclear Option</span>
+          <br />
+          for Human Potential.
+        </h1>
 
-            <p className="mt-6 text-lg text-[#F0F6FC]/65 max-w-xl leading-relaxed">
-              Use ChatGPT, Claude, and Gemini at work — without leaking secrets, customer data, or IP. IronLock is the secure mobile gateway that redacts, routes, and audits every prompt before it ever reaches an LLM.
-            </p>
+        <p className="mt-8 text-lg md:text-xl text-[#F0F6FC]/65 max-w-3xl mx-auto leading-relaxed">
+          Stop porn addiction and doom-scrolling and start doing.{' '}
+          <span className="text-[#F0F6FC]"> IronLock is a &quot;no-loophole&quot; blocker.</span>
+        </p>
 
-            <div className="mt-9 flex flex-col sm:flex-row items-start sm:items-center gap-3">
-              <a href="#waitlist">
-                <Button className="bg-emerald hover:bg-emerald/90 text-[#0D1117] font-mono text-sm h-12 px-7 emerald-glow-sm">
-                  Get Early Access
-                  <ArrowRight className="w-4 h-4 ml-2" />
-                </Button>
-              </a>
-              <a href="#how">
-                <Button
-                  variant="outline"
-                  className="border-[#F0F6FC]/20 bg-transparent hover:bg-white/5 hover:border-emerald/50 hover:text-emerald text-[#F0F6FC] font-mono text-sm h-12 px-7"
-                >
-                  See How It Works
-                </Button>
-              </a>
-            </div>
+        <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a href="#download">
+            <Button className="bg-emerald hover:bg-emerald/90 text-[#0D1117] font-mono text-sm h-12 px-7 emerald-glow-sm">
+              <HardDrive className="w-4 h-4 mr-2" />
+              Download IronLock
+              <ArrowRight className="w-4 h-4 ml-2" />
+            </Button>
+          </a>
+          <a href="#features">
+            <Button
+              variant="outline"
+              className="border-[#F0F6FC]/20 bg-transparent hover:bg-white/5 hover:border-emerald/50 hover:text-emerald text-[#F0F6FC] font-mono text-sm h-12 px-7"
+            >
+              See the Lockdown
+            </Button>
+          </a>
+        </div>
 
-            <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[#F0F6FC]/45">
-              <span className="flex items-center gap-2">
-                <Check className="w-3 h-3 text-emerald" /> SOC 2 ready
-              </span>
-              <span className="flex items-center gap-2">
-                <Check className="w-3 h-3 text-emerald" /> GDPR · DPDP
-              </span>
-              <span className="flex items-center gap-2">
-                <Check className="w-3 h-3 text-emerald" /> On-prem option
-              </span>
-              <span className="flex items-center gap-2">
-                <Check className="w-3 h-3 text-emerald" /> Zero training on data
-              </span>
-            </div>
-          </div>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[#F0F6FC]/55">
+          <span className="flex items-center gap-2">
+            <Check className="w-3.5 h-3.5 text-emerald" /> No credit card required
+          </span>
+          <span className="flex items-center gap-2">
+            <Check className="w-3.5 h-3.5 text-emerald" /> Pure focus, guaranteed
+          </span>
+        </div>
 
-          {/* Visual mock */}
-          <div className="relative">
-            <PhoneMock />
-          </div>
+        {/* Lock countdown visual */}
+        <div className="mt-16 max-w-3xl mx-auto">
+          <LockTerminal />
         </div>
       </div>
     </section>
   )
 }
 
-function PhoneMock() {
-  const [show, setShow] = useState(false)
-  const original = 'Hey GPT, summarize the Q3 contract with Acme Corp for CEO Jane Smith. Email: jane@acme.com, deal size $4.2M.'
-  const redacted = 'Hey GPT, summarize the Q3 contract with [ORG] for CEO [PERSON]. Email: [EMAIL], deal size [AMOUNT].'
-
+function LockTerminal() {
   return (
-    <div className="relative mx-auto max-w-sm">
-      {/* Glow */}
-      <div className="absolute -inset-8 bg-emerald/20 blur-3xl rounded-full pointer-events-none" />
+    <div className="relative rounded-xl border border-white/10 bg-[#0a0d12] overflow-hidden shadow-2xl">
+      <div className="flex items-center gap-2 px-4 py-3 border-b border-white/5 bg-black/40">
+        <div className="flex gap-1.5">
+          <div className="w-2.5 h-2.5 rounded-full bg-red-500/70" />
+          <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/70" />
+          <div className="w-2.5 h-2.5 rounded-full bg-emerald" />
+        </div>
+        <div className="flex-1 text-center font-mono text-[11px] text-[#F0F6FC]/45">
+          ironlock — sessions/deep-work.lock
+        </div>
+        <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-emerald">
+          <span className="w-1.5 h-1.5 bg-emerald rounded-full pulse-dot" /> Locked
+        </div>
+      </div>
 
-      <div className="relative rounded-[2.5rem] border-2 border-white/10 bg-gradient-to-b from-[#161B22] to-[#0D1117] p-3 shadow-2xl">
-        {/* Notch */}
-        <div className="absolute top-3 left-1/2 -translate-x-1/2 w-24 h-6 bg-black rounded-b-2xl z-10" />
+      <div className="p-6 md:p-8 text-left font-mono text-[13px] leading-relaxed">
+        <div className="text-[#F0F6FC]/50">
+          <span className="text-emerald">$</span> ironlock start --duration 4h --strict
+        </div>
+        <div className="text-[#F0F6FC]/40 mt-1">↳ initializing local VPN sinkhole...</div>
+        <div className="text-[#F0F6FC]/40">↳ binding system-wide DNS...</div>
+        <div className="text-[#F0F6FC]/40">↳ patching kill-switch handlers...</div>
 
-        <div className="relative rounded-[2rem] bg-[#0a0d12] overflow-hidden aspect-[9/19]">
-          {/* Status bar */}
-          <div className="flex items-center justify-between px-6 pt-3 pb-2 font-mono text-[10px] text-[#F0F6FC]/70">
-            <span>9:41</span>
-            <span className="flex items-center gap-1">
-              <span className="w-1 h-1 bg-emerald rounded-full pulse-dot" /> SECURE
-            </span>
-          </div>
+        <div className="mt-4 grid sm:grid-cols-3 gap-2 text-[11px]">
+          {[
+            { l: 'pornhub.com', s: 'sinkholed' },
+            { l: 'reddit.com', s: 'sinkholed' },
+            { l: 'tiktok.com', s: 'sinkholed' },
+            { l: 'twitter.com', s: 'sinkholed' },
+            { l: 'instagram.com', s: 'sinkholed' },
+            { l: 'bet365.com', s: 'sinkholed' },
+          ].map((d) => (
+            <div key={d.l} className="flex items-center justify-between px-2.5 py-1.5 bg-red-500/[0.06] border border-red-500/20 rounded">
+              <span className="text-[#F0F6FC]/65 truncate"><X className="w-3 h-3 inline mr-1 text-red-400" />{d.l}</span>
+              <span className="text-red-400/70 uppercase tracking-widest text-[9px]">{d.s}</span>
+            </div>
+          ))}
+        </div>
 
-          {/* App header */}
-          <div className="px-5 pt-6 pb-4 border-b border-white/5">
-            <div className="flex items-center gap-2 mb-1">
-              <div className="w-7 h-7 rounded-md bg-emerald/15 border border-emerald/30 flex items-center justify-center">
-                <Lock className="w-3.5 h-3.5 text-emerald" />
-              </div>
-              <div className="font-mono text-sm font-semibold text-white">IronLock</div>
-            </div>
-            <div className="font-mono text-[10px] uppercase tracking-widest text-[#F0F6FC]/40">
-              outbound prompt · scanning
-            </div>
-          </div>
-
-          {/* Chat area */}
-          <div className="p-4 space-y-3">
-            <div className="text-[10px] font-mono uppercase tracking-widest text-[#F0F6FC]/40">
-              You wrote
-            </div>
-            <div className="text-[11px] leading-relaxed text-[#F0F6FC]/55 bg-black/40 border border-white/10 rounded-lg p-3 line-through decoration-red-500/60">
-              {original}
-            </div>
-
-            <div className="flex items-center justify-between pt-2">
-              <div className="text-[10px] font-mono uppercase tracking-widest text-emerald">
-                / sent to LLM
-              </div>
-              <button
-                onClick={() => setShow(!show)}
-                className="text-[10px] font-mono text-[#F0F6FC]/50 hover:text-emerald flex items-center gap-1"
-              >
-                {show ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
-                {show ? 'hide' : 'reveal'}
-              </button>
-            </div>
-            <div className="text-[11px] leading-relaxed text-white bg-emerald/[0.06] border border-emerald/30 rounded-lg p-3">
-              {show ? original : redacted}
-            </div>
-
-            <div className="pt-3 space-y-1.5">
-              {[
-                { k: '4 tokens', v: 'redacted' },
-                { k: 'GPT-4o', v: 'routed via gateway' },
-                { k: '127ms', v: 'p95 latency' },
-                { k: 'audit', v: 'log signed' },
-              ].map((s) => (
-                <div key={s.v} className="flex items-center justify-between font-mono text-[10px]">
-                  <span className="text-[#F0F6FC]/50">{s.v}</span>
-                  <span className="text-emerald">{s.k}</span>
-                </div>
-              ))}
-            </div>
+        <div className="mt-5 flex items-center justify-between">
+          <div className="text-emerald">
+            ✓ Lock engaged. <span className="text-[#F0F6FC]/50">No bypass available for</span>{' '}
+            <span className="text-emerald font-bold">3h 58m 22s</span>
           </div>
         </div>
       </div>
@@ -227,36 +191,105 @@ function PhoneMock() {
   )
 }
 
+function PainPoint() {
+  return (
+    <section id="pain" className="relative py-24 border-t border-white/5 overflow-hidden">
+      <div className="absolute top-1/2 -translate-y-1/2 left-0 w-[400px] h-[400px] bg-red-500/[0.04] rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/2 -translate-y-1/2 right-0 w-[400px] h-[400px] bg-emerald/[0.05] rounded-full blur-[140px] pointer-events-none" />
+
+      <div className="relative container mx-auto max-w-5xl px-5">
+        <div className="text-center">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 mb-6 border border-red-500/30 rounded-full bg-red-500/[0.04]">
+            <Skull className="w-3.5 h-3.5 text-red-400" />
+            <span className="font-mono text-[11px] tracking-widest uppercase text-red-400">
+              The uncomfortable truth
+            </span>
+          </div>
+
+          <h2 className="font-mono text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.05] max-w-4xl mx-auto">
+            You are being <span className="text-red-400">outsmarted</span>
+            <br />
+            by algorithms.
+          </h2>
+
+          <p className="mt-7 text-lg text-[#F0F6FC]/70 max-w-3xl mx-auto leading-relaxed">
+            Every app on your phone is designed by thousands of engineers to keep you scrolling.
+            You don&apos;t need <span className="line-through text-[#F0F6FC]/40">&quot;self-control,&quot;</span>{' '}
+            you need a <span className="text-emerald font-semibold">fortress.</span>
+          </p>
+
+          <p className="mt-5 text-lg text-[#F0F6FC]/55 max-w-3xl mx-auto leading-relaxed">
+            IronLock provides the <span className="text-[#F0F6FC]">digital sovereignty</span> you need
+            to do deep work in an age of infinite distraction.
+          </p>
+        </div>
+
+        {/* Versus split */}
+        <div className="mt-16 grid md:grid-cols-2 gap-4 max-w-3xl mx-auto">
+          <div className="p-6 border border-red-500/20 rounded-xl bg-red-500/[0.03]">
+            <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-red-400 mb-4">
+              // them
+            </div>
+            <ul className="space-y-2.5">
+              {[
+                '1,000+ engineers per app',
+                'Infinite scroll · variable rewards',
+                'Hijacking your dopamine loop',
+                'Optimized to waste your day',
+              ].map((t) => (
+                <li key={t} className="flex items-start gap-2 text-[14px] text-[#F0F6FC]/65">
+                  <X className="w-4 h-4 text-red-400 mt-0.5 shrink-0" />
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="p-6 border border-emerald/30 rounded-xl bg-emerald/[0.03] emerald-glow-sm">
+            <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-emerald mb-4">
+              // you, with ironlock
+            </div>
+            <ul className="space-y-2.5">
+              {[
+                'A wall you cannot climb',
+                'Zero loopholes · zero exceptions',
+                'Reclaim your attention span',
+                'Optimized for your future self',
+              ].map((t) => (
+                <li key={t} className="flex items-start gap-2 text-[14px] text-[#F0F6FC]/85">
+                  <Check className="w-4 h-4 text-emerald mt-0.5 shrink-0" />
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 const FEATURES = [
   {
-    icon: Layers,
-    title: 'Auto-Redaction',
-    body: 'Detects and masks PII, financials, secrets, code, and internal identifiers in real time — before the prompt ever leaves the device.',
+    icon: Ban,
+    badge: '01',
+    title: 'No Loopholes',
+    body: 'Once the timer starts, the lock is absolute. No settings bypasses, no "force stop" tricks, and no "uninstall" escapes.',
+    detail: 'Engineered against every workaround in the book.',
   },
   {
-    icon: Network,
-    title: 'Multi-LLM Routing',
-    body: 'One app, every model. Route prompts to GPT-4o, Claude 4, Gemini, Llama, or your private model — by policy, latency, or cost.',
+    icon: Monitor,
+    badge: '02',
+    title: 'Desktop Command',
+    body: 'Built with Tauri (Rust) for Windows and Mac. Lightweight, secure, and impossible to kill via Task Manager.',
+    detail: 'Native performance. Sub-20MB footprint.',
   },
   {
-    icon: KeyRound,
-    title: 'Prompt Vault',
-    body: 'Encrypted local + cloud history. Reusable prompt templates with role-based access. Never lose the prompt that worked.',
-  },
-  {
-    icon: FileCheck2,
-    title: 'Audit Trail',
-    body: 'Every prompt, response, redaction, and routing decision is cryptographically signed and exportable to your SIEM in one click.',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'Zero Training',
-    body: 'Enterprise contracts with every provider. Your data is never used to train models. Air-gapped private deploys available.',
-  },
-  {
-    icon: Building2,
-    title: 'Enterprise SSO',
-    body: 'Okta, Azure AD, Google Workspace. SCIM provisioning. Org-wide policy and per-team controls baked in.',
+    icon: Wifi,
+    badge: '03',
+    title: 'Universal Shield',
+    body: 'A system-wide local VPN that sinkholes explicit content and gambling sites across every browser you own.',
+    detail: 'Chrome · Safari · Firefox · Edge · Brave · Arc — covered.',
   },
 ]
 
@@ -264,302 +297,156 @@ function Features() {
   return (
     <section id="features" className="relative py-24 border-t border-white/5">
       <div className="container mx-auto max-w-6xl px-5">
-        <div className="max-w-2xl mb-14">
+        <div className="text-center max-w-3xl mx-auto mb-14">
           <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-emerald mb-3">
-            [ 01 · Features ]
+            [ 01 · The IronLock Edge ]
           </div>
           <h2 className="font-mono text-4xl md:text-5xl font-bold tracking-tight">
-            Built like a vault.
+            Key Features.
             <br />
-            <span className="text-[#F0F6FC]/40">Feels like a chat app.</span>
+            <span className="text-[#F0F6FC]/40">Built to be unbreakable.</span>
           </h2>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {FEATURES.map((f, i) => (
+        <div className="grid md:grid-cols-3 gap-5">
+          {FEATURES.map((f) => (
             <div
               key={f.title}
-              className="group p-7 border border-white/10 rounded-xl bg-[#161B22] hover:border-emerald/40 hover:-translate-y-0.5 transition-all"
+              className="group relative p-8 border border-white/10 rounded-xl bg-[#161B22] hover:border-emerald/40 hover:-translate-y-0.5 transition-all scan-line overflow-hidden"
             >
-              <div className="flex items-start justify-between mb-5">
-                <div className="w-11 h-11 rounded-md border border-emerald/25 bg-emerald/5 flex items-center justify-center group-hover:bg-emerald/10 transition">
+              <div className="flex items-start justify-between mb-6">
+                <div className="w-12 h-12 rounded-lg border border-emerald/30 bg-emerald/5 flex items-center justify-center group-hover:bg-emerald/10 transition">
                   <f.icon className="w-5 h-5 text-emerald" strokeWidth={1.75} />
                 </div>
-                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#F0F6FC]/35">
-                  / 0{i + 1}
+                <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-emerald/70 border border-emerald/20 rounded px-2 py-1">
+                  / {f.badge}
                 </span>
               </div>
-              <h3 className="font-mono text-base font-semibold mb-2 tracking-tight">{f.title}</h3>
-              <p className="text-[#F0F6FC]/55 text-[14px] leading-relaxed">{f.body}</p>
+
+              <h3 className="font-mono text-xl font-bold mb-3 tracking-tight">{f.title}</h3>
+              <p className="text-[#F0F6FC]/65 text-[15px] leading-relaxed">{f.body}</p>
+
+              <div className="mt-5 pt-5 border-t border-white/5 flex items-center gap-2 font-mono text-[11px] text-emerald/80">
+                <Zap className="w-3.5 h-3.5" />
+                <span>{f.detail}</span>
+              </div>
             </div>
           ))}
+        </div>
+
+        {/* Platform strip */}
+        <div className="mt-14 flex flex-wrap items-center justify-center gap-x-12 gap-y-6 p-8 border border-white/10 rounded-xl bg-[#161B22]/50">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-md bg-emerald/5 border border-emerald/20 flex items-center justify-center">
+              <Monitor className="w-5 h-5 text-emerald" strokeWidth={1.75} />
+            </div>
+            <div>
+              <div className="font-mono text-sm font-semibold">Windows</div>
+              <div className="font-mono text-[10px] uppercase tracking-widest text-[#F0F6FC]/40">10 · 11</div>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-md bg-emerald/5 border border-emerald/20 flex items-center justify-center">
+              <Apple className="w-5 h-5 text-emerald" strokeWidth={1.75} />
+            </div>
+            <div>
+              <div className="font-mono text-sm font-semibold">macOS</div>
+              <div className="font-mono text-[10px] uppercase tracking-widest text-[#F0F6FC]/40">Intel · Apple Silicon</div>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-md bg-emerald/5 border border-emerald/20 flex items-center justify-center">
+              <Cpu className="w-5 h-5 text-emerald" strokeWidth={1.75} />
+            </div>
+            <div>
+              <div className="font-mono text-sm font-semibold">Tauri + Rust</div>
+              <div className="font-mono text-[10px] uppercase tracking-widest text-[#F0F6FC]/40">native · &lt; 20MB</div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   )
 }
 
-const STEPS = [
-  {
-    n: '01',
-    title: 'You type a prompt',
-    body: 'Use IronLock like you use any chat app. Same speed, same UX — but every keystroke is local-first.',
-    icon: Smartphone,
-  },
-  {
-    n: '02',
-    title: 'We scan & redact',
-    body: 'On-device ML scrubs PII, secrets, contracts, and IP. You see exactly what got masked, before sending.',
-    icon: Shield,
-  },
-  {
-    n: '03',
-    title: 'Route to the best model',
-    body: 'Policy engine picks the right LLM (GPT-4o · Claude · Gemini · private). You never juggle API keys again.',
-    icon: Network,
-  },
-  {
-    n: '04',
-    title: 'Audit, export, sleep',
-    body: 'Every interaction is signed and stored in your tenant. Pulled into your SIEM, ready for review.',
-    icon: FileCheck2,
-  },
-]
-
-function HowItWorks() {
+function Privacy() {
   return (
-    <section id="how" className="relative py-24 border-t border-white/5 overflow-hidden">
+    <section id="privacy" className="relative py-24 border-t border-white/5 overflow-hidden">
       <div className="absolute inset-0 grid-bg radial-fade opacity-40 pointer-events-none" />
+
       <div className="relative container mx-auto max-w-6xl px-5">
-        <div className="max-w-2xl mb-14">
-          <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-emerald mb-3">
-            [ 02 · How it Works ]
-          </div>
-          <h2 className="font-mono text-4xl md:text-5xl font-bold tracking-tight">
-            Four steps.
-            <br />
-            <span className="text-[#F0F6FC]/40">Zero friction.</span>
-          </h2>
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {STEPS.map((s, i) => (
-            <div key={s.n} className="relative">
-              <div className="p-6 border border-white/10 rounded-xl bg-[#161B22] h-full hover:border-emerald/30 transition-all">
-                <div className="font-mono text-3xl font-bold text-emerald/80 mb-4">{s.n}</div>
-                <div className="w-10 h-10 rounded-md bg-emerald/5 border border-emerald/20 flex items-center justify-center mb-4">
-                  <s.icon className="w-4 h-4 text-emerald" strokeWidth={1.75} />
-                </div>
-                <h3 className="font-mono text-base font-semibold mb-2">{s.title}</h3>
-                <p className="text-[#F0F6FC]/55 text-[13px] leading-relaxed">{s.body}</p>
-              </div>
-              {i < STEPS.length - 1 && (
-                <ChevronRight className="hidden lg:block absolute top-1/2 -right-3 -translate-y-1/2 w-5 h-5 text-emerald/50 z-10" />
-              )}
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-const SECURITY_PILLARS = [
-  {
-    icon: Cpu,
-    title: 'On-Device First',
-    body: 'Redaction runs locally on the phone. Plaintext never touches our servers — or anyone else\'s.',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'Zero-Knowledge Storage',
-    body: 'Prompt vault is end-to-end encrypted with keys derived from your SSO. We literally cannot read your data.',
-  },
-  {
-    icon: Scale,
-    title: 'Compliance Out of the Box',
-    body: 'SOC 2 Type II ready. GDPR, HIPAA, India DPDP, EU AI Act controls pre-mapped. DPAs available on request.',
-  },
-  {
-    icon: GitBranch,
-    title: 'Private Deployments',
-    body: 'Self-host the gateway in your VPC. Bring your own model endpoints. We never see the traffic.',
-  },
-]
-
-function Security() {
-  return (
-    <section id="security" className="relative py-24 border-t border-white/5">
-      <div className="container mx-auto max-w-6xl px-5">
         <div className="grid lg:grid-cols-12 gap-12 items-start">
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-6">
             <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-emerald mb-3">
-              [ 03 · Security ]
+              [ 02 · Privacy First ]
             </div>
-            <h2 className="font-mono text-4xl md:text-5xl font-bold tracking-tight leading-tight">
-              Security is the <span className="text-emerald">product.</span>
+            <h2 className="font-mono text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.05]">
+              Your focus
+              <br />
+              is <span className="text-emerald">private.</span>
             </h2>
-            <p className="mt-6 text-[#F0F6FC]/60 leading-relaxed text-[15px]">
-              IronLock was built by engineers who have shipped financial and healthcare-grade systems. Every layer is designed to assume the network is hostile and the LLM cannot be trusted with your secrets.
+            <p className="mt-7 text-[#F0F6FC]/70 text-lg leading-relaxed max-w-lg">
+              We don&apos;t track your browsing history, we don&apos;t sell your data, and we don&apos;t use the cloud for your personal blocklists.
             </p>
-            <div className="mt-8 p-5 border border-emerald/25 rounded-xl bg-emerald/[0.03]">
-              <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-emerald mb-2">
-                // promise
-              </div>
-              <p className="text-[#F0F6FC]/80 text-[15px] leading-relaxed">
-                Your prompts. Your data. Your audit trail. <span className="text-emerald font-semibold">Always.</span>
-              </p>
-            </div>
+            <p className="mt-5 text-[#F0F6FC]/55 text-[15px] leading-relaxed max-w-lg">
+              All processing happens <span className="text-emerald font-semibold">locally on your device.</span> Secure by design.
+            </p>
           </div>
 
-          <div className="lg:col-span-7 grid sm:grid-cols-2 gap-4">
-            {SECURITY_PILLARS.map((p) => (
+          <div className="lg:col-span-6 grid sm:grid-cols-2 gap-4">
+            {[
+              { icon: EyeOff, t: 'Zero Tracking', b: 'No analytics. No telemetry. No "anonymous" metrics. Nothing leaves your machine.' },
+              { icon: Ban, t: 'Never Sold', b: 'You are not the product. IronLock has no ads, no affiliate tricks, no data deals.' },
+              { icon: HardDrive, t: 'Local-Only Lists', b: 'Your blocklists, schedules, and configs live exclusively on your device.' },
+              { icon: ShieldCheck, t: 'Secure by Design', b: 'Built in Rust. Memory-safe. Auditable. Open architecture for verification.' },
+            ].map((p) => (
               <div
-                key={p.title}
+                key={p.t}
                 className="p-6 border border-white/10 rounded-xl bg-[#161B22] hover:border-emerald/30 transition-all"
               >
                 <div className="w-10 h-10 rounded-md bg-emerald/5 border border-emerald/20 flex items-center justify-center mb-4">
                   <p.icon className="w-4 h-4 text-emerald" strokeWidth={1.75} />
                 </div>
-                <h3 className="font-mono text-sm font-semibold mb-2 tracking-tight">{p.title}</h3>
-                <p className="text-[#F0F6FC]/55 text-[13px] leading-relaxed">{p.body}</p>
+                <h3 className="font-mono text-sm font-semibold mb-2 tracking-tight">{p.t}</h3>
+                <p className="text-[#F0F6FC]/55 text-[13px] leading-relaxed">{p.b}</p>
               </div>
             ))}
           </div>
         </div>
-      </div>
-    </section>
-  )
-}
 
-const PLANS = [
-  {
-    name: 'Team',
-    tag: 'starter',
-    price: '$29',
-    unit: 'seat / month',
-    cta: 'Start free trial',
-    highlight: false,
-    features: [
-      'Up to 25 seats',
-      'GPT-4o · Claude · Gemini',
-      'Auto-redaction (15 PII classes)',
-      'Prompt vault · 1k entries',
-      'Cloud audit log · 30 days',
-    ],
-  },
-  {
-    name: 'Business',
-    tag: 'most popular',
-    price: '$69',
-    unit: 'seat / month',
-    cta: 'Get a quote',
-    highlight: true,
-    features: [
-      'Unlimited seats',
-      'All Team features',
-      'Custom redaction policies',
-      'SSO · SCIM · audit export',
-      'Priority support · 99.9% SLA',
-    ],
-  },
-  {
-    name: 'Enterprise',
-    tag: 'on-prem',
-    price: 'Custom',
-    unit: 'annual contract',
-    cta: 'Talk to sales',
-    highlight: false,
-    features: [
-      'Self-hosted gateway in your VPC',
-      'Bring your own models',
-      'Air-gapped deployment',
-      'Dedicated solutions engineer',
-      'Custom SLAs · SOC 2 reports',
-    ],
-  },
-]
-
-function Pricing() {
-  return (
-    <section id="pricing" className="relative py-24 border-t border-white/5">
-      <div className="container mx-auto max-w-6xl px-5">
-        <div className="text-center max-w-2xl mx-auto mb-14">
-          <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-emerald mb-3">
-            [ 04 · Pricing ]
-          </div>
-          <h2 className="font-mono text-4xl md:text-5xl font-bold tracking-tight">
-            Simple, transparent,
-            <br />
-            <span className="text-[#F0F6FC]/40">scales with you.</span>
-          </h2>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-5">
-          {PLANS.map((p) => (
-            <div
-              key={p.name}
-              className={`relative p-7 rounded-xl border transition-all ${
-                p.highlight
-                  ? 'border-emerald/40 bg-gradient-to-b from-emerald/[0.05] to-transparent emerald-glow'
-                  : 'border-white/10 bg-[#161B22] hover:border-emerald/25'
-              }`}
-            >
-              {p.highlight && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-emerald text-[#0D1117] font-mono text-[10px] uppercase tracking-widest rounded-full">
-                  {p.tag}
-                </div>
-              )}
-
-              <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#F0F6FC]/45 mb-2">
-                {!p.highlight && p.tag}{p.highlight && '\u00a0'}
-              </div>
-              <h3 className="font-mono text-2xl font-bold tracking-tight mb-1">{p.name}</h3>
-
-              <div className="mt-6 mb-7">
-                <span className="font-mono text-4xl font-bold text-emerald">{p.price}</span>
-                <span className="ml-2 font-mono text-xs uppercase tracking-widest text-[#F0F6FC]/45">
-                  {p.unit}
-                </span>
-              </div>
-
-              <ul className="space-y-2.5 mb-8">
-                {p.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2 text-[14px]">
-                    <Check className="w-4 h-4 text-emerald mt-0.5 shrink-0" />
-                    <span className="text-[#F0F6FC]/75">{f}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <a href="#waitlist" className="block">
-                <Button
-                  className={
-                    p.highlight
-                      ? 'w-full bg-emerald hover:bg-emerald/90 text-[#0D1117] font-mono text-sm h-11'
-                      : 'w-full bg-transparent border border-white/15 hover:border-emerald/50 hover:bg-emerald/[0.04] hover:text-emerald text-[#F0F6FC] font-mono text-sm h-11'
-                  }
-                >
-                  {p.cta} <ArrowRight className="w-3.5 h-3.5 ml-2" />
-                </Button>
-              </a>
+        {/* Promise card */}
+        <div className="mt-14 max-w-3xl mx-auto p-7 border border-emerald/30 rounded-xl bg-emerald/[0.03] emerald-glow-sm">
+          <div className="flex flex-col sm:flex-row items-start gap-5">
+            <div className="w-12 h-12 rounded-md bg-emerald/10 border border-emerald/30 flex items-center justify-center shrink-0">
+              <ShieldCheck className="w-5 h-5 text-emerald" />
             </div>
-          ))}
+            <div>
+              <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-emerald mb-2">
+                // the IronLock promise
+              </div>
+              <p className="text-[#F0F6FC]/85 text-[15px] leading-relaxed">
+                Your blocklist is yours. Your sessions are yours. Your focus is yours.
+                <span className="text-emerald font-semibold"> We just build the fortress.</span>
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   )
 }
 
-function Waitlist() {
-  const [form, setForm] = useState({ email: '', company: '', seats: '' })
+function Download() {
+  const [email, setEmail] = useState('')
   const [done, setDone] = useState(false)
   const [loading, setLoading] = useState(false)
 
   const onSubmit = async (e) => {
     e.preventDefault()
-    if (!form.email) {
-      toast.error('Email is required')
+    if (!email) {
+      toast.error('Enter your email')
       return
     }
     setLoading(true)
@@ -568,16 +455,15 @@ function Waitlist() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name: form.company || 'IronLock Waitlist',
-          email: form.email,
-          company: form.company,
-          challenge: 'IronLock waitlist',
-          message: form.seats ? `Estimated seats: ${form.seats}` : '',
+          name: 'IronLock Download',
+          email,
+          challenge: 'IronLock download',
+          message: 'Requested IronLock desktop installer',
         }),
       })
       const data = await res.json()
       if (!res.ok) throw new Error(data.error || 'Failed')
-      toast.success('You\'re on the list. We\'ll reach out shortly.')
+      toast.success('Check your inbox — installer link incoming.')
       setDone(true)
     } catch (err) {
       toast.error(err.message)
@@ -587,33 +473,34 @@ function Waitlist() {
   }
 
   return (
-    <section id="waitlist" className="relative py-24 border-t border-white/5 overflow-hidden">
+    <section id="download" className="relative py-24 border-t border-white/5 overflow-hidden">
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-emerald/10 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="relative container mx-auto max-w-3xl px-5 text-center">
         <div className="inline-flex items-center gap-2 px-3 py-1.5 mb-6 border border-emerald/30 rounded-full bg-emerald/5">
-          <Sparkles className="w-3.5 h-3.5 text-emerald" />
+          <Flame className="w-3.5 h-3.5 text-emerald" />
           <span className="font-mono text-[11px] tracking-widest uppercase text-emerald">
-            Now in private beta
+            Reclaim your hours
           </span>
         </div>
         <h2 className="font-mono text-4xl md:text-6xl font-bold tracking-tight leading-[1.05]">
-          Be early. <br className="md:hidden" />
-          <span className="text-emerald">Be secure.</span>
+          Lock the noise.
+          <br />
+          <span className="text-emerald">Unlock yourself.</span>
         </h2>
         <p className="mt-5 text-[#F0F6FC]/65 text-lg max-w-xl mx-auto">
-          Join the waitlist. Teams onboarded this quarter get founder pricing locked in for life.
+          Free. No credit card. Drop your email and we&apos;ll send the installer.
         </p>
 
         {done ? (
           <div className="mt-10 p-8 border border-emerald/40 rounded-xl bg-emerald/[0.04] emerald-glow-sm">
             <ShieldCheck className="w-8 h-8 text-emerald mx-auto mb-3" />
             <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-emerald mb-2">
-              // confirmed
+              // installer dispatched
             </div>
-            <h3 className="font-mono text-xl font-bold mb-2">You&apos;re on the list.</h3>
+            <h3 className="font-mono text-xl font-bold mb-2">Check your inbox.</h3>
             <p className="text-[#F0F6FC]/60 text-sm">
-              We&apos;ll email <span className="text-emerald">{form.email}</span> with onboarding details within 24 hours.
+              We sent the IronLock installer link to <span className="text-emerald">{email}</span>.
             </p>
           </div>
         ) : (
@@ -623,10 +510,10 @@ function Waitlist() {
           >
             <Input
               type="email"
-              placeholder="you@company.com"
+              placeholder="you@email.com"
               required
-              value={form.email}
-              onChange={(e) => setForm({ ...form, email: e.target.value })}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               className="flex-1 bg-transparent border-0 h-11 font-mono text-sm focus-visible:ring-0"
             />
             <Button
@@ -634,14 +521,16 @@ function Waitlist() {
               disabled={loading}
               className="bg-emerald hover:bg-emerald/90 text-[#0D1117] font-mono text-sm h-11 px-6"
             >
-              {loading ? 'Joining...' : (<>Join Waitlist <ArrowRight className="w-3.5 h-3.5 ml-2" /></>)}
+              {loading ? 'Sending…' : (<><HardDrive className="w-3.5 h-3.5 mr-2" />Get Installer</>)}
             </Button>
           </form>
         )}
 
-        <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#F0F6FC]/35">
-          // No spam · Unsubscribe anytime · We never sell your data
-        </p>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[#F0F6FC]/50">
+          <span className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-emerald" /> Free forever</span>
+          <span className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-emerald" /> No tracking</span>
+          <span className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-emerald" /> Windows · macOS</span>
+        </div>
       </div>
     </section>
   )
@@ -657,7 +546,7 @@ function Footer() {
               <img src="/touchstone-logo.png" alt="Touchstone Labs" className="h-10 w-auto" />
             </Link>
             <p className="text-[#F0F6FC]/55 text-sm leading-relaxed max-w-xs">
-              IronLock is a product of Touchstone Labs — enterprise AI you can verify, audit, and trust.
+              IronLock is a product of Touchstone Labs — the fortress for human focus.
             </p>
           </div>
 
@@ -675,7 +564,7 @@ function Footer() {
               ))}
               <li>
                 <Link href="/" className="font-mono text-sm text-[#F0F6FC]/70 hover:text-emerald transition">
-                  ← All Solutions
+                  ← Touchstone Labs
                 </Link>
               </li>
             </ul>
@@ -713,7 +602,7 @@ function Footer() {
             © {new Date().getFullYear()} Touchstone Labs — IronLock™ All rights reserved
           </span>
           <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.25em] text-[#F0F6FC]/40">
-            <span className="w-1.5 h-1.5 bg-emerald rounded-full pulse-dot" /> Beta · Live
+            <span className="w-1.5 h-1.5 bg-emerald rounded-full pulse-dot" /> Locked · Loaded
           </div>
         </div>
       </div>
@@ -726,11 +615,10 @@ export default function IronLockPage() {
     <main className="min-h-screen bg-[#0D1117] text-[#F0F6FC]">
       <Header />
       <Hero />
+      <PainPoint />
       <Features />
-      <HowItWorks />
-      <Security />
-      <Pricing />
-      <Waitlist />
+      <Privacy />
+      <Download />
       <Footer />
     </main>
   )
