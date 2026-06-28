@@ -107,12 +107,13 @@ function Hero() {
           <span className="text-[#F0F6FC]"> IronLock is a &quot;no-loophole&quot; blocker.</span>
         </p>
 
-        <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 flex-wrap">
           <GooglePlayButton />
+          <AppStoreButton />
           <a href="#download">
             <Button className="bg-emerald hover:bg-emerald/90 text-[#0D1117] font-mono text-sm h-14 px-7 emerald-glow-sm">
               <HardDrive className="w-4 h-4 mr-2" />
-              Download for Desktop
+              Desktop
               <ArrowRight className="w-4 h-4 ml-2" />
             </Button>
           </a>
@@ -149,6 +150,14 @@ function GooglePlayIcon({ className = 'w-7 h-7' }) {
   )
 }
 
+function AppleStoreIcon({ className = 'w-7 h-7' }) {
+  return (
+    <svg viewBox="0 0 384 512" className={className} aria-hidden="true" fill="currentColor">
+      <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/>
+    </svg>
+  )
+}
+
 function GooglePlayButton({ block = false }) {
   return (
     <a
@@ -168,6 +177,52 @@ function GooglePlayButton({ block = false }) {
           Google Play
         </span>
       </div>
+    </a>
+  )
+}
+
+function AppStoreButton({ block = false, soon = true }) {
+  const Inner = (
+    <>
+      <AppleStoreIcon className="w-7 h-7 text-white" />
+      <div className="flex flex-col items-start leading-none">
+        <span className="font-sans text-[10px] uppercase tracking-widest text-white/70">
+          Download on the
+        </span>
+        <span className="font-sans text-xl font-semibold text-white -mt-0.5">
+          App Store
+        </span>
+      </div>
+      {soon && (
+        <span className="absolute -top-2 -right-2 px-1.5 py-0.5 rounded-full bg-emerald text-[#0D1117] font-mono text-[9px] uppercase tracking-widest font-bold">
+          Soon
+        </span>
+      )}
+    </>
+  )
+
+  const classes = `group relative inline-flex items-center gap-3 h-14 px-5 rounded-lg border border-white/15 bg-black transition-all ${
+    soon
+      ? 'opacity-70 cursor-not-allowed'
+      : 'hover:border-emerald/60 hover:bg-[#0a0d12] emerald-glow-sm'
+  } ${block ? 'w-full justify-center' : ''}`
+
+  if (soon) {
+    return (
+      <div className={classes} aria-disabled="true" title="Coming soon on the App Store">
+        {Inner}
+      </div>
+    )
+  }
+
+  return (
+    <a
+      href="https://apps.apple.com/app/ironlock"
+      target="_blank"
+      rel="noopener noreferrer"
+      className={classes}
+    >
+      {Inner}
     </a>
   )
 }
@@ -368,7 +423,7 @@ function Features() {
         </div>
 
         {/* Platform strip */}
-        <div className="mt-14 grid grid-cols-2 md:grid-cols-4 items-center justify-items-center gap-y-6 p-8 border border-white/10 rounded-xl bg-[#161B22]/50">
+        <div className="mt-14 grid grid-cols-2 md:grid-cols-5 items-center justify-items-center gap-y-6 p-8 border border-white/10 rounded-xl bg-[#161B22]/50">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-md bg-emerald/5 border border-emerald/20 flex items-center justify-center">
               <GooglePlayIcon className="w-5 h-5" />
@@ -376,6 +431,16 @@ function Features() {
             <div>
               <div className="font-mono text-sm font-semibold">Android</div>
               <div className="font-mono text-[10px] uppercase tracking-widest text-emerald">live · play store</div>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-md bg-white/5 border border-white/15 flex items-center justify-center">
+              <AppleStoreIcon className="w-5 h-5 text-white" />
+            </div>
+            <div>
+              <div className="font-mono text-sm font-semibold">iOS</div>
+              <div className="font-mono text-[10px] uppercase tracking-widest text-[#F0F6FC]/45">coming soon</div>
             </div>
           </div>
 
@@ -399,7 +464,7 @@ function Features() {
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 col-span-2 md:col-span-1">
             <div className="w-10 h-10 rounded-md bg-emerald/5 border border-emerald/20 flex items-center justify-center">
               <Cpu className="w-5 h-5 text-emerald" strokeWidth={1.75} />
             </div>
@@ -535,9 +600,10 @@ function Download() {
           Free. No credit card. Mobile is live now — desktop installer drops to your inbox.
         </p>
 
-        {/* Google Play primary CTA */}
-        <div className="mt-9 flex justify-center">
+        {/* Google Play + App Store primary CTAs */}
+        <div className="mt-9 flex flex-col sm:flex-row justify-center items-center gap-3 flex-wrap">
           <GooglePlayButton />
+          <AppStoreButton />
         </div>
 
         <div className="mt-7 flex items-center justify-center gap-3">
