@@ -551,33 +551,24 @@ function Download() {
   const [done, setDone] = useState(false)
   const [loading, setLoading] = useState(false)
 
-  const onSubmit = async (e) => {
+  const onSubmit = (e) => {
     e.preventDefault()
     if (!email) {
       toast.error('Enter your email')
       return
     }
-    setLoading(true)
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: 'IronLock Download',
-          email,
-          challenge: 'IronLock download',
-          message: 'Requested IronLock desktop installer',
-        }),
-      })
-      const data = await res.json()
-      if (!res.ok) throw new Error(data.error || 'Failed')
-      toast.success('Check your inbox — installer link incoming.')
-      setDone(true)
-    } catch (err) {
-      toast.error(err.message)
-    } finally {
-      setLoading(false)
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+    if (!emailOk) {
+      toast.error('Enter a valid email address')
+      return
     }
+    setLoading(true)
+    const subject = 'IronLock Desktop Installer Request'
+    const body = `Hi Touchstone Labs,\n\nPlease send me the IronLock desktop installer link.\n\nReply email: ${email.trim()}`
+    window.location.href = `mailto:touchstonelabs1@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    toast.success('Opening your email client to request the installer.')
+    setDone(true)
+    setLoading(false)
   }
 
   return (
@@ -618,11 +609,15 @@ function Download() {
           <div className="mt-10 p-8 border border-emerald/40 rounded-xl bg-emerald/[0.04] emerald-glow-sm">
             <ShieldCheck className="w-8 h-8 text-emerald mx-auto mb-3" />
             <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-emerald mb-2">
-              // installer dispatched
+              // email_draft_ready
             </div>
-            <h3 className="font-mono text-xl font-bold mb-2">Check your inbox.</h3>
+            <h3 className="font-mono text-xl font-bold mb-2">Send your request.</h3>
             <p className="text-[#F0F6FC]/60 text-sm">
-              We sent the IronLock installer link to <span className="text-emerald">{email}</span>.
+              Your email client should open a pre-filled request to{' '}
+              <a href="mailto:touchstonelabs1@gmail.com" className="text-emerald hover:underline">
+                touchstonelabs1@gmail.com
+              </a>{' '}
+              for <span className="text-emerald">{email}</span>.
             </p>
           </div>
         ) : (

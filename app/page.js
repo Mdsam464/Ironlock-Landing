@@ -472,29 +472,32 @@ function ContactForm() {
 
   const onChange = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }))
 
-  const onSubmit = async (e) => {
+  const onSubmit = (e) => {
     e.preventDefault()
     if (!form.name || !form.email || !form.challenge) {
       toast.error('Please complete required fields.')
       return
     }
-    setLoading(true)
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
-      })
-      const data = await res.json()
-      if (!res.ok) throw new Error(data.error || 'Submission failed')
-      toast.success(data.message || 'Transmission received.')
-      setSubmitted(true)
-      setForm({ name: '', email: '', company: '', challenge: '', message: '' })
-    } catch (err) {
-      toast.error(err.message)
-    } finally {
-      setLoading(false)
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)
+    if (!emailOk) {
+      toast.error('Please enter a valid email address.')
+      return
     }
+    setLoading(true)
+    const subject = `[Touchstone Labs] ${form.challenge} — ${form.name.trim()}`
+    const bodyLines = [
+      `Name: ${form.name.trim()}`,
+      `Email: ${form.email.trim()}`,
+      form.company.trim() ? `Company: ${form.company.trim()}` : null,
+      `Primary Challenge: ${form.challenge}`,
+      '',
+      form.message.trim() ? form.message.trim() : '(No additional context provided)',
+    ].filter((line) => line !== null)
+    const mailtoUrl = `mailto:touchstonelabs1@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`
+    window.location.href = mailtoUrl
+    toast.success('Opening your email client to send directly.')
+    setSubmitted(true)
+    setLoading(false)
   }
 
   if (submitted) {
@@ -504,18 +507,22 @@ function ContactForm() {
           <ShieldCheck className="w-6 h-6 text-emerald" />
         </div>
         <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-emerald mb-2">
-          // transmission_received
+          // email_draft_ready
         </div>
-        <h3 className="font-mono text-2xl font-bold mb-3">Signal confirmed.</h3>
+        <h3 className="font-mono text-2xl font-bold mb-3">Ready to send.</h3>
         <p className="text-[#F0F6FC]/60 max-w-md mx-auto">
-          A member of our team will respond within one business day with next steps for your technical review.
+          Your email client should open with your message pre-filled for{' '}
+          <a href="mailto:touchstonelabs1@gmail.com" className="text-emerald hover:underline">
+            touchstonelabs1@gmail.com
+          </a>
+          . No data is stored on this website.
         </p>
         <Button
           onClick={() => setSubmitted(false)}
           variant="outline"
           className="mt-6 border-white/15 bg-transparent hover:bg-white/5 font-mono text-xs"
         >
-          Send another message
+          Edit message
         </Button>
       </div>
     )
@@ -612,7 +619,7 @@ function ContactForm() {
       </Button>
 
       <p className="text-center font-mono text-[10px] uppercase tracking-[0.2em] text-[#F0F6FC]/35">
-        // Encrypted in transit · No tracking · 24h response SLA
+        // Sends via your email client · No database · No tracking
       </p>
     </form>
   )
